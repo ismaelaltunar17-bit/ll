@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Inteligencia Artificial en el Estudio - Claudio Ismael Altunar Moreno</title>
+  <!-- Tailwind CSS para diseño limpio y responsivo -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fuente tipográfica Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      scroll-behavior: smooth;
+    }
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.25s ease-in-out;
+    }
+    .tab-content.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .nav-btn.active {
+      background-color: #0284c7;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.35);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Barra de Navegación Superior -->
+  <header class="bg-[#0f172a] text-white sticky top-0 z-50 shadow-md">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-col lg:flex-row items-center justify-between gap-3">
+      <!-- Identidad del Proyecto -->
+      <div class="flex items-center gap-3">
+        <div class="bg-sky-500 p-2 rounded-xl text-white shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+          </svg>
+        </div>
+        <div>
+          <span class="text-[11px] uppercase tracking-wider text-sky-400 font-semibold block">UABCS · Proyecto Final</span>
+          <h1 class="text-base md:text-lg font-bold leading-tight">La Inteligencia Artificial en el Estudio</h1>
+        </div>
+      </div>
+
+      <!-- Menú de las 7 Secciones Exactas -->
+      <nav class="flex flex-wrap justify-center gap-1.5" aria-label="Navegación principal">
+        <button onclick="cambiarSeccion('inicio', this)" data-sec="inicio" class="nav-btn active px-3 py-1.5 rounded-xl text-xs md:text-sm font-semibold transition hover:bg-sky-700 cursor-pointer">
+          Inicio
+        </button>
+        <button onclick="cambiarSeccion('introduccion', this)" data-sec="introduccion" class="nav-btn px-3 py-1.5 rounded-xl text-xs md:text-sm font-semibold text-slate-300 transition hover:bg-slate-800 hover:text-white cursor-pointer">
+          Introducción
+        </button>
+        <button onclick="cambiarSeccion('aprendizaje', this)" data-sec="aprendizaje" class="nav-btn px-3 py-1.5 rounded-xl text-xs md:text-sm font-semibold text-slate-300 transition hover:bg-slate-800 hover:text-white cursor-pointer">
+          Aprendizaje
+        </button>
+        <button onclick="cambiarSeccion('ia', this)" data-sec="ia" class="nav-btn px-3 py-1.5 rounded-xl text-xs md:text-sm font-semibold text-slate-300 transition hover:bg-slate-800 hover:text-white cursor-pointer">
+          Sobre las Inteligencias Artificiales
+        </button>
+        <button onclick="cambiarSeccion('herramientas', this)" data-sec="herramientas" class="nav-btn px-3 py-1.5 rounded-xl text-xs md:text-sm font-semibold text-slate-300 transition hover:bg-slate-800 hover:text-white cursor-pointer">
+          Herramientas
+        </button>
+        <button onclick="cambiarSeccion('conclusion', this)" data-sec="conclusion" class="nav-btn px-3 py-1.5 rounded-xl text-xs md:text-sm font-semibold text-slate-300 transition hover:bg-slate-800 hover:text-white cursor-pointer">
+          Conclusión
+        </button>
+        <button onclick="cambiarSeccion('bibliografia', this)" data-sec="bibliografia" class="nav-btn px-3 py-1.5 rounded-xl text-xs md:text-sm font-semibold text-slate-300 transition hover:bg-slate-800 hover:text-white cursor-pointer">
+          Bibliografía
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Contenedor Principal -->
+  <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-8">
+
+    <!-- ============================================================ -->
+    <!-- 1. SECCIÓN: INICIO                                           -->
+    <!-- ============================================================ -->
+    <section id="inicio" class="tab-content active space-y-8">
+      <!-- Portada Hero -->
+      <div class="bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-slate-200 grid lg:grid-cols-2 gap-8 items-center">
+        <div class="space-y-5">
+          <span class="inline-block bg-sky-100 text-sky-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">
+            Sitio Web Académico · Noviembre 2026
+          </span>
+          <h2 class="text-3xl md:text-4xl font-extrabold text-[#0f172a] leading-tight">
+            La Inteligencia Artificial en el Estudio
+          </h2>
+          <p class="text-slate-600 text-base md:text-lg leading-relaxed">
+            Estrategias de aprendizaje, competencias digitales y uso ético de herramientas inteligentes para potenciar el rendimiento universitario.
+          </p>
+          <!-- Tarjeta de Datos del Estudiante -->
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-1 text-sm">
+            <p class="font-bold text-[#0f172a]">Claudio Ismael Altunar Moreno</p>
+            <p class="text-sky-700 font-medium">Licenciatura en Administración de Tecnologías de la Información</p>
+            <p class="text-slate-500">Universidad Autónoma de Baja California Sur (UABCS) · Noviembre 2026</p>
+          </div>
+        </div>
+
+        <!-- Ilustración SVG Integrada: Estudio + IA -->
+        <div class="bg-sky-50/60 rounded-2xl p-6 flex justify-center border border-sky-100">
+          <svg class="w-full max-w-sm h-auto" viewBox="0 0 360 250" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración de estudiante universitario aprendiendo con inteligencia artificial">
+            <rect width="360" height="250" rx="20" fill="#F0F9FF"/>
+            <!-- Nube de conexión -->
+            <circle cx="180" cy="60" r="24" fill="#0284C7"/>
+            <text x="169" y="65" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="14" font-weight="bold">IA</text>
+            <line x1="180" y1="84" x2="180" y2="115" stroke="#38BDF8" stroke-width="3" stroke-dasharray="4 4"/>
+            <line x1="158" y1="70" x2="105" y2="105" stroke="#38BDF8" stroke-width="2.5"/>
+            <line x1="202" y1="70" x2="255" y2="105" stroke="#38BDF8" stroke-width="2.5"/>
+            <!-- Nodos laterales -->
+            <rect x="65" y="95" width="70" height="26" rx="8" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5"/>
+            <text x="77" y="112" fill="#0F172A" font-family="Inter, sans-serif" font-size="10" font-weight="600">Análisis</text>
+            <rect x="225" y="95" width="70" height="26" rx="8" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5"/>
+            <text x="237" y="112" fill="#0F172A" font-family="Inter, sans-serif" font-size="10" font-weight="600">Síntesis</text>
+            <!-- Laptop Central -->
+            <rect x="95" y="120" width="170" height="90" rx="10" fill="#0F172A"/>
+            <rect x="105" y="130" width="150" height="70" rx="6" fill="#1E293B"/>
+            <rect x="120" y="144" width="90" height="8" rx="4" fill="#38BDF8"/>
+            <rect x="120" y="160" width="120" height="6" rx="3" fill="#94A3B8"/>
+            <rect x="120" y="174" width="100" height="6" rx="3" fill="#94A3B8"/>
+            <path d="M75 210H285L275 224H85L75 210Z" fill="#64748B"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Tarjetas Resumen de Acceso Rápido -->
+      <div class="space-y-4">
+        <h3 class="text-lg font-bold text-[#0f172a] border-l-4 border-sky-600 pl-3">
+          Explora las secciones del proyecto
+        </h3>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div onclick="irASeccion('introduccion')" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-sky-400 hover:shadow transition cursor-pointer space-y-2">
+            <span class="text-xs font-bold text-sky-700 bg-sky-50 px-2.5 py-1 rounded-lg">01 · Contexto</span>
+            <h4 class="font-bold text-[#0f172a]">Introducción</h4>
+            <p class="text-sm text-slate-600">El impacto de las tecnologías digitales y la IA en la educación universitaria actual.</p>
+          </div>
+
+          <div onclick="irASeccion('aprendizaje')" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-sky-400 hover:shadow transition cursor-pointer space-y-2">
+            <span class="text-xs font-bold text-sky-700 bg-sky-50 px-2.5 py-1 rounded-lg">02 · Metodología</span>
+            <h4 class="font-bold text-[#0f172a]">Aprendizaje</h4>
+            <p class="text-sm text-slate-600">Diferencias entre estilo, estrategia y técnicas de estudio, y cómo organizar información.</p>
+          </div>
+
+          <div onclick="irASeccion('ia')" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-sky-400 hover:shadow transition cursor-pointer space-y-2">
+            <span class="text-xs font-bold text-sky-700 bg-sky-50 px-2.5 py-1 rounded-lg">03 · Investigación</span>
+            <h4 class="font-bold text-[#0f172a]">Sobre las Inteligencias Artificiales</h4>
+            <p class="text-sm text-slate-600">IA generativa y adaptativa como tutor virtual, beneficios académicos y uso ético.</p>
+          </div>
+
+          <div onclick="irASeccion('herramientas')" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-sky-400 hover:shadow transition cursor-pointer space-y-2">
+            <span class="text-xs font-bold text-sky-700 bg-sky-50 px-2.5 py-1 rounded-lg">04 · Recursos</span>
+            <h4 class="font-bold text-[#0f172a]">Herramientas</h4>
+            <p class="text-sm text-slate-600">Habilidades digitales y las plataformas más conocidas: ChatGPT, Notion, Canva, Drive, Quizlet, Zotero y Miro.</p>
+          </div>
+
+          <div onclick="irASeccion('conclusion')" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-sky-400 hover:shadow transition cursor-pointer space-y-2">
+            <span class="text-xs font-bold text-sky-700 bg-sky-50 px-2.5 py-1 rounded-lg">05 · Reflexión</span>
+            <h4 class="font-bold text-[#0f172a]">Conclusión</h4>
+            <p class="text-sm text-slate-600">Aprendizaje personal, pensamiento crítico y aplicación de la Taxonomía de Bloom.</p>
+          </div>
+
+          <div onclick="irASeccion('bibliografia')" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-sky-400 hover:shadow transition cursor-pointer space-y-2">
+            <span class="text-xs font-bold text-sky-700 bg-sky-50 px-2.5 py-1 rounded-lg">06 · Fuentes</span>
+            <h4 class="font-bold text-[#0f172a]">Bibliografía</h4>
+            <p class="text-sm text-slate-600">Referencias académicas consultadas en formato APA 7.ª edición.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 2. SECCIÓN: INTRODUCCIÓN                                     -->
+    <!-- ============================================================ -->
+    <section id="introduccion" class="tab-content space-y-6">
+      <div class="bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-slate-200 grid md:grid-cols-2 gap-8 items-center">
+        <div class="space-y-4">
+          <span class="inline-block bg-sky-100 text-sky-800 text-xs font-bold px-3 py-1 rounded-full uppercase">Sección 2 · Introducción</span>
+          <h2 class="text-2xl md:text-3xl font-extrabold text-[#0f172a]">La Transformación Digital del Estudio</h2>
+          <p class="text-slate-600 leading-relaxed">
+            En los últimos años, las tecnologías digitales y la inteligencia artificial han modificado profundamente la forma en que los estudiantes universitarios investigamos, organizamos datos y construimos conocimiento. Pasar de buscar información en fuentes dispersas a contar con asistentes inteligentes capaces de sintetizar y explicar temas complejos representa una oportunidad sin precedentes.
+          </p>
+          <p class="text-slate-600 leading-relaxed">
+            Sin embargo, disponer de tecnología avanzada no garantiza por sí solo un buen aprendizaje. Para aprovechar la inteligencia artificial en la educación superior es indispensable conocer nuestras propias estrategias de estudio, desarrollar habilidades digitales sólidas y mantener siempre un criterio analítico y ético.
+          </p>
+        </div>
+
+        <!-- Ilustración SVG Sencilla: Evolución del Estudio -->
+        <div class="bg-slate-50 rounded-2xl p-6 flex justify-center border border-slate-200">
+          <svg class="w-full max-w-xs h-auto" viewBox="0 0 300 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración de transformación digital en el estudio">
+            <rect width="300" height="220" rx="16" fill="#F0F9FF"/>
+            <!-- Libro tradicional -->
+            <rect x="35" y="75" width="75" height="90" rx="8" fill="#0F172A"/>
+            <rect x="45" y="85" width="55" height="70" rx="4" fill="#FFFFFF"/>
+            <line x1="53" y1="100" x2="90" y2="100" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+            <line x1="53" y1="115" x2="85" y2="115" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+            <line x1="53" y1="130" x2="80" y2="130" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+            <!-- Flecha de integración -->
+            <path d="M125 120H165M165 120L153 108M165 120L153 132" stroke="#0284C7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Pantalla inteligente -->
+            <rect x="180" y="65" width="85" height="110" rx="12" fill="#0284C7"/>
+            <circle cx="222" cy="105" r="18" fill="#E0F2FE"/>
+            <path d="M214 105L220 111L231 99" stroke="#0284C7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="196" y="138" width="52" height="8" rx="4" fill="#BAE6FD"/>
+            <rect x="204" y="152" width="36" height="6" rx="3" fill="#7DD3FC"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 3. SECCIÓN: APRENDIZAJE                                      -->
+    <!-- ============================================================ -->
+    <section id="aprendizaje" class="tab-content space-y-8">
+      <!-- Diferencia entre Estilo, Estrategia y Técnicas -->
+      <div class="space-y-4">
+        <div>
+          <span class="inline-block bg-sky-100 text-sky-800 text-xs font-bold px-3 py-1 rounded-full uppercase mb-2">Sección 3 · Aprendizaje</span>
+          <h2 class="text-2xl md:text-3xl font-extrabold text-[#0f172a]">Bases del Aprendizaje Efectivo</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-5">
+          <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-2">
+            <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center font-bold">1</div>
+            <h3 class="font-bold text-lg text-[#0f172a]">Estilo de Aprendizaje</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Es la preferencia natural de cada estudiante para recibir y procesar la información (por ejemplo: visual mediante esquemas, auditivo mediante explicaciones o kinestésico mediante la práctica).
+            </p>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-2">
+            <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center font-bold">2</div>
+            <h3 class="font-bold text-lg text-[#0f172a]">Estrategia de Aprendizaje</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Es el plan consciente, intencional y organizado que diseña el alumno para alcanzar una meta educativa, decidiendo qué recursos utilizar y cómo evaluar su propio progreso.
+            </p>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-2">
+            <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center font-bold">3</div>
+            <h3 class="font-bold text-lg text-[#0f172a]">Técnicas de Estudio</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Son las actividades específicas y operativas que ejecutan la estrategia, tales como el subrayado selectivo, la elaboración de resúmenes, fichas de repaso o mapas conceptuales.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Importancia como Estudiante y Futuro Profesionista -->
+      <div class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 space-y-4">
+        <h3 class="text-xl font-bold text-[#0f172a] border-l-4 border-sky-600 pl-3">
+          Importancia de una Estrategia de Aprendizaje
+        </h3>
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-2">
+            <h4 class="font-bold text-sky-800">Como Estudiante Universitario</h4>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Permite administrar mejor el tiempo frente a múltiples asignaturas, comprender conceptos complejos en lugar de memorizarlos temporalmente y utilizar asistentes de IA sin perder la autonomía intelectual.
+            </p>
+          </div>
+          <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-2">
+            <h4 class="font-bold text-sky-800">Como Futuro Profesionista (TI)</h4>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              En el área de Tecnologías de la Información las herramientas evolucionan constantemente. Contar con estrategias sólidas garantiza el autoaprendizaje continuo, la adaptación rápida y la resolución eficaz de problemas reales.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Estrategias de Organización de la Información + Diagrama SVG -->
+      <div class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 grid md:grid-cols-3 gap-6 items-center">
+        <div class="md:col-span-2 space-y-3">
+          <h3 class="text-xl font-bold text-[#0f172a] border-l-4 border-sky-600 pl-3">
+            Estrategias de Organización de la Información
+          </h3>
+          <p class="text-sm md:text-base text-slate-600 leading-relaxed">
+            Organizar la información es clave para evitar la sobrecarga cognitiva y transformar datos aislados en conocimiento comprensible:
+          </p>
+          <ul class="text-sm text-slate-600 space-y-2 list-disc pl-5">
+            <li><strong>Mapas conceptuales:</strong> Conectan conceptos clave mediante jerarquías y palabras enlace.</li>
+            <li><strong>Cuadros comparativos:</strong> Permiten contrastar características, ventajas y diferencias entre teorías o herramientas.</li>
+            <li><strong>Resúmenes estructurados:</strong> Sintetizan las ideas principales manteniendo un orden lógico fácil de repasar.</li>
+          </ul>
+        </div>
+
+        <!-- Diagrama Visual SVG -->
+        <div class="bg-slate-50 rounded-2xl p-4 flex justify-center border border-slate-200">
+          <svg class="w-full max-w-[240px] h-auto" viewBox="0 0 240 165" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama de jerarquía de organización de la información">
+            <rect width="240" height="165" rx="12" fill="#F0F9FF"/>
+            <rect x="65" y="18" width="110" height="30" rx="8" fill="#0F172A"/>
+            <text x="84" y="37" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11" font-weight="bold">Tema Central</text>
+            <line x1="120" y1="48" x2="60" y2="95" stroke="#0284C7" stroke-width="2.5"/>
+            <line x1="120" y1="48" x2="180" y2="95" stroke="#0284C7" stroke-width="2.5"/>
+            <rect x="20" y="95" width="80" height="28" rx="6" fill="#0284C7"/>
+            <text x="33" y="113" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="10" font-weight="600">Concepto 1</text>
+            <rect x="140" y="95" width="80" height="28" rx="6" fill="#0284C7"/>
+            <text x="153" y="113" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="10" font-weight="600">Concepto 2</text>
+            <rect x="45" y="135" width="150" height="16" rx="4" fill="#BAE6FD"/>
+            <text x="72" y="146" fill="#0F172A" font-family="Inter, sans-serif" font-size="9" font-weight="600">Síntesis Estructurada</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 4. SECCIÓN: SOBRE LAS INTELIGENCIAS ARTIFICIALES             -->
+    <!-- ============================================================ -->
+    <section id="ia" class="tab-content space-y-6">
+      <div class="bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-slate-200 space-y-8">
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+          <div class="space-y-4">
+            <span class="inline-block bg-sky-100 text-sky-800 text-xs font-bold px-3 py-1 rounded-full uppercase">Sección 4 · Investigación</span>
+            <h2 class="text-2xl md:text-3xl font-extrabold text-[#0f172a]">Sobre las Inteligencias Artificiales en el Estudio</h2>
+            <p class="text-slate-600 leading-relaxed">
+              La <strong>IA generativa</strong> (como los modelos de lenguaje) crea explicaciones, resúmenes y ejemplos a partir de instrucciones del usuario, mientras que los sistemas de <strong>IA adaptativa</strong> ajustan la dificultad de los ejercicios según el desempeño del estudiante.
+            </p>
+            <p class="text-slate-600 leading-relaxed">
+              En la educación superior, estas tecnologías funcionan como un <strong>tutor virtual disponible 24/7</strong>, capaz de aclarar dudas paso a paso, simular exámenes y ayudar a comprender lecturas técnicas complejas.
+            </p>
+          </div>
+
+          <!-- Ilustración SVG: Tutor Virtual Inteligente -->
+          <div class="bg-sky-50/70 rounded-2xl p-6 flex justify-center border border-sky-100">
+            <svg class="w-full max-w-xs h-auto" viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración de tutor virtual basado en inteligencia artificial">
+              <rect width="320" height="220" rx="16" fill="#F0F9FF"/>
+              <!-- Burbuja IA -->
+              <rect x="35" y="30" width="165" height="58" rx="14" fill="#0F172A"/>
+              <circle cx="62" cy="59" r="14" fill="#0284C7"/>
+              <text x="56" y="63" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="10" font-weight="bold">IA</text>
+              <rect x="86" y="48" width="95" height="8" rx="4" fill="#38BDF8"/>
+              <rect x="86" y="64" width="75" height="6" rx="3" fill="#94A3B8"/>
+              <!-- Burbuja Estudiante -->
+              <rect x="115" y="108" width="170" height="54" rx="14" fill="#0284C7"/>
+              <rect x="135" y="124" width="110" height="8" rx="4" fill="#FFFFFF"/>
+              <rect x="135" y="138" width="80" height="6" rx="3" fill="#BAE6FD"/>
+              <!-- Escudo Ética -->
+              <rect x="40" y="176" width="240" height="26" rx="8" fill="#E0F2FE"/>
+              <text x="72" y="193" fill="#0F172A" font-family="Inter, sans-serif" font-size="10" font-weight="bold">Apoyo Ético + Pensamiento Crítico</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Beneficios y Uso Ético -->
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-3">
+            <h3 class="font-bold text-lg text-[#0f172a] flex items-center gap-2">
+              <span class="text-sky-600">✦</span> Beneficios en la Educación Superior
+            </h3>
+            <ul class="text-sm text-slate-600 space-y-2 list-disc pl-5">
+              <li><strong>Personalización:</strong> Adapta explicaciones complejas al nivel previo de cada alumno.</li>
+              <li><strong>Retroalimentación inmediata:</strong> Permite practicar ejercicios y detectar errores al instante.</li>
+              <li><strong>Optimización del tiempo:</strong> Agiliza la revisión preliminar de bibliografía extensa.</li>
+            </ul>
+          </div>
+
+          <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-3">
+            <h3 class="font-bold text-lg text-[#0f172a] flex items-center gap-2">
+              <span class="text-sky-600">✦</span> Uso Ético y Responsable
+            </h3>
+            <ul class="text-sm text-slate-600 space-y-2 list-disc pl-5">
+              <li><strong>Cero plagio:</strong> La IA debe usarse como guía de apoyo, nunca para sustituir la autoría del estudiante.</li>
+              <li><strong>Verificación de datos:</strong> Contrastar siempre las respuestas, ya que los modelos pueden cometer errores.</li>
+              <li><strong>Pensamiento crítico activo:</strong> Cuestionar, analizar y reelaborar cada idea con criterio propio.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 5. SECCIÓN: HERRAMIENTAS                                     -->
+    <!-- ============================================================ -->
+    <section id="herramientas" class="tab-content space-y-8">
+      <!-- Definición e Importancia de Habilidades Digitales -->
+      <div class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 space-y-3">
+        <span class="inline-block bg-sky-100 text-sky-800 text-xs font-bold px-3 py-1 rounded-full uppercase">Sección 5 · Herramientas</span>
+        <h2 class="text-2xl md:text-3xl font-extrabold text-[#0f172a]">Habilidades Digitales y Herramientas más Conocidas</h2>
+        <p class="text-slate-600 leading-relaxed">
+          Las <strong>habilidades digitales</strong> son las capacidades para buscar, evaluar, organizar, crear y compartir información de manera segura y efectiva mediante tecnologías digitales. En el aprendizaje universitario son fundamentales porque permiten filtrar fuentes confiables, colaborar en equipo y optimizar el tiempo de estudio.
+        </p>
+      </div>
+
+      <!-- Tarjetas Visuales de las 7 Herramientas Más Conocidas -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- 1. ChatGPT / Gemini / Claude -->
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-3 hover:border-sky-300 transition">
+          <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-bold text-lg text-[#0f172a]">ChatGPT / Gemini / Claude</h3>
+            <p class="text-xs font-semibold text-sky-700 uppercase mt-0.5">Asistentes de Inteligencia Artificial</p>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Ayudan a explicar temas complejos con ejemplos sencillos, realizar lluvia de ideas, resumir lecturas extensas y generar cuestionarios de práctica antes de un examen.
+          </p>
+        </div>
+
+        <!-- 2. Notion / Google Docs / Microsoft Word -->
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-3 hover:border-sky-300 transition">
+          <div class="w-11 h-11 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-bold text-lg text-[#0f172a]">Notion / Google Docs / Word</h3>
+            <p class="text-xs font-semibold text-indigo-700 uppercase mt-0.5">Apuntes y Procesadores de Texto</p>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Ideales para tomar apuntes estructurados por materia, redactar ensayos o reportes académicos con formato limpio y organizar tareas y proyectos escolares.
+          </p>
+        </div>
+
+        <!-- 3. Canva -->
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-3 hover:border-sky-300 transition">
+          <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-bold text-lg text-[#0f172a]">Canva</h3>
+            <p class="text-xs font-semibold text-sky-700 uppercase mt-0.5">Diseño Gráfico Sencillo</p>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Facilita la creación de presentaciones visuales, infografías y mapas mentales atractivos utilizando plantillas prácticas sin necesidad de experiencia en diseño.
+          </p>
+        </div>
+
+        <!-- 4. Google Drive / OneDrive -->
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-3 hover:border-sky-300 transition">
+          <div class="w-11 h-11 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-bold text-lg text-[#0f172a]">Google Drive / OneDrive</h3>
+            <p class="text-xs font-semibold text-indigo-700 uppercase mt-0.5">Almacenamiento en la Nube</p>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Permiten guardar respaldos seguros de archivos por semestre, acceder a ellos desde cualquier dispositivo y trabajar en equipo en tiempo real sobre un mismo documento.
+          </p>
+        </div>
+
+        <!-- 5. Quizlet / Anki -->
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-3 hover:border-sky-300 transition">
+          <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-bold text-lg text-[#0f172a]">Quizlet / Anki</h3>
+            <p class="text-xs font-semibold text-sky-700 uppercase mt-0.5">Flashcards y Repetición Espaciada</p>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Aplicaciones de tarjetas de memoria digitales que aplican repetición espaciada para reforzar vocabulario, definiciones técnicas y conceptos clave a largo plazo.
+          </p>
+        </div>
+
+        <!-- 6. Google Académico / Zotero -->
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-3 hover:border-sky-300 transition">
+          <div class="w-11 h-11 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-bold text-lg text-[#0f172a]">Google Académico / Zotero</h3>
+            <p class="text-xs font-semibold text-indigo-700 uppercase mt-0.5">Fuentes Científicas y Citas APA</p>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Facilitan la búsqueda de artículos académicos verificados y generan automáticamente las citas y referencias bibliográficas en formato APA 7.ª edición.
+          </p>
+        </div>
+
+        <!-- 7. Miro / XMind -->
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-3 hover:border-sky-300 transition sm:col-span-2 lg:col-span-3">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+            <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 11.5V14m0-2.5v-6a1.5 1.5 0 113 0m-3 6a1.5 1.5 0 00-3 0v2a7.5 7.5 0 0015 0v-5a1.5 1.5 0 00-3 0m-6-3V11m0-5.5v-1a1.5 1.5 0 013 0v1m0 0V11m0-5.5a1.5 1.5 0 013 0v3m0 0V11"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-lg text-[#0f172a]">Miro / XMind</h3>
+              <p class="text-xs font-semibold text-sky-700 uppercase mt-0.5">Mapas Conceptuales y Diagramas Visuales</p>
+              <p class="text-sm text-slate-600 leading-relaxed mt-1">
+                Pizarras digitales y software de mapas mentales que ayudan a conectar ideas, jerarquizar temas complejos y visualizar procesos de estudio de manera clara y ordenada.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 6. SECCIÓN: CONCLUSIÓN                                       -->
+    <!-- ============================================================ -->
+    <section id="conclusion" class="tab-content space-y-6">
+      <div class="bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-slate-200 space-y-8">
+        <!-- Encabezado e Ilustración -->
+        <div class="grid md:grid-cols-3 gap-6 items-center">
+          <div class="md:col-span-2 space-y-3">
+            <span class="inline-block bg-sky-100 text-sky-800 text-xs font-bold px-3 py-1 rounded-full uppercase">Sección 6 · Conclusión Personal</span>
+            <h2 class="text-2xl md:text-3xl font-extrabold text-[#0f172a]">Reflexión Final sobre mi Aprendizaje</h2>
+            <p class="text-slate-600 leading-relaxed">
+              Al desarrollar este proyecto comprendí que aprender en la era digital exige combinar hábitos de estudio bien estructurados con el uso responsable de la tecnología. Como estudiante de la <strong>Licenciatura en Administración de Tecnologías de la Información en la UABCS</strong>, reconozco que la inteligencia artificial potencia nuestras capacidades académicas siempre que mantengamos un rol activo y crítico.
+            </p>
+          </div>
+
+          <!-- Ilustración SVG: Crecimiento y Taxonomía de Bloom -->
+          <div class="bg-sky-50/70 rounded-2xl p-4 flex justify-center border border-sky-100">
+            <svg class="w-full max-w-[230px] h-auto" viewBox="0 0 230 165" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración de niveles de aprendizaje y pensamiento crítico">
+              <rect width="230" height="165" rx="14" fill="#F0F9FF"/>
+              <!-- Pirámide / Escalones de Bloom -->
+              <rect x="30" y="122" width="170" height="22" rx="6" fill="#0F172A"/>
+              <text x="66" y="137" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="10" font-weight="600">Recordar · Comprender</text>
+              <rect x="48" y="92" width="134" height="22" rx="6" fill="#0284C7"/>
+              <text x="72" y="107" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="10" font-weight="600">Analizar · Evaluar</text>
+              <rect x="70" y="62" width="90" height="22" rx="6" fill="#38BDF8"/>
+              <text x="98" y="77" fill="#0F172A" font-family="Inter, sans-serif" font-size="10" font-weight="bold">Crear</text>
+              <!-- Estrella de logro -->
+              <circle cx="115" cy="34" r="16" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
+              <path d="M109 34L113 38L122 29" stroke="#0284C7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Respuestas Claras y Concisas a las 4 Preguntas Guía -->
+        <div class="grid md:grid-cols-2 gap-5">
+          <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-2">
+            <h3 class="font-bold text-base text-sky-800">1. ¿Qué aprendí de mi estrategia de aprendizaje?</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Aprendí que estudiar de manera efectiva no consiste en memorizar textos sin sentido, sino en organizar activamente la información mediante mapas conceptuales, resúmenes estructurados y herramientas digitales acordes a mi perfil tecnológico.
+            </p>
+          </div>
+
+          <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-2">
+            <h3 class="font-bold text-base text-sky-800">2. ¿Cómo puedo mejorarla?</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Puedo mejorarla manteniendo mayor constancia en la planificación de mis horarios, evitando la procrastinación y combinando técnicas tradicionales con asistentes de IA para practicar repasos y autoevaluaciones periódicas.
+            </p>
+          </div>
+
+          <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-2">
+            <h3 class="font-bold text-base text-sky-800">3. ¿Cómo incorporar el pensamiento crítico?</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Cuestionando cada dato antes de darlo por válido, contrastando distintas fuentes académicas confiables y verificando siempre las respuestas que genera la inteligencia artificial para transformarlas con criterio propio.
+            </p>
+          </div>
+
+          <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-2">
+            <h3 class="font-bold text-base text-sky-800">4. Importancia de la Taxonomía de Bloom</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Es fundamental porque funciona como una guía progresiva que nos ayuda a no quedarnos solo en recordar o comprender conceptos básicos, impulsándonos a analizar, evaluar y crear soluciones originales en nuestra carrera.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 7. SECCIÓN: BIBLIOGRAFÍA                                     -->
+    <!-- ============================================================ -->
+    <section id="bibliografia" class="tab-content space-y-6">
+      <div class="bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-slate-200 space-y-6">
+        <div>
+          <span class="inline-block bg-sky-100 text-sky-800 text-xs font-bold px-3 py-1 rounded-full uppercase mb-2">Sección 7 · Bibliografía</span>
+          <h2 class="text-2xl md:text-3xl font-extrabold text-[#0f172a]">Referencias Bibliográficas (APA 7.ª edición)</h2>
+        </div>
+
+        <ul class="space-y-4 text-sm md:text-base text-slate-700 pl-8 -indent-8 leading-relaxed">
+          <li>
+            Anderson, L. W., &amp; Krathwohl, D. R. (Eds.). (2001). <em>A taxonomy for learning, teaching, and assessing: A revision of Bloom's taxonomy of educational objectives</em>. Longman.
+          </li>
+          <li>
+            Díaz Barriga, F., &amp; Hernández, G. (2010). <em>Estrategias docentes para un aprendizaje significativo: Una interpretación constructivista</em> (3.ª ed.). McGraw-Hill.
+          </li>
+          <li>
+            Facione, P. A. (2015). <em>Critical thinking: What it is and why it counts</em>. Measured Reasons LLC.
+          </li>
+          <li>
+            Paul, R., &amp; Elder, L. (2019). <em>The miniature guide to critical thinking concepts and tools</em> (8.ª ed.). Rowman &amp; Littlefield.
+          </li>
+          <li>
+            UNESCO. (2023). <em>Guía para el uso de IA generativa en educación e investigación</em>. Organización de las Naciones Unidas para la Educación, la Ciencia y la Cultura. https://unesdoc.unesco.org/ark:/48223/pf0000389227
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Pie de Página -->
+  <footer class="bg-[#0f172a] text-slate-400 text-center py-6 px-4 text-xs md:text-sm mt-8">
+    <p class="text-slate-300 font-medium">Claudio Ismael Altunar Moreno · Licenciatura en Administración de Tecnologías de la Información</p>
+    <p class="mt-1">Universidad Autónoma de Baja California Sur (UABCS) · Noviembre 2026</p>
+  </footer>
+
+  <!-- Script ligero para navegación entre pestañas y tarjetas -->
+  <script>
+    function cambiarSeccion(idSeccion, botonSeleccionado) {
+      // Ocultar todas las secciones
+      document.querySelectorAll('.tab-content').forEach(sec => {
+        sec.classList.remove('active');
+      });
+
+      // Restablecer estilos de todos los botones del menú
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('active');
+        btn.classList.add('text-slate-300');
+      });
+
+      // Activar la sección solicitada
+      const seccionActiva = document.getElementById(idSeccion);
+      if (seccionActiva) {
+        seccionActiva.classList.add('active');
+      }
+
+      // Activar el botón correspondiente
+      if (botonSeleccionado) {
+        botonSeleccionado.classList.add('active');
+        botonSeleccionado.classList.remove('text-slate-300');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function irASeccion(idSeccion) {
+      const boton = document.querySelector(`.nav-btn[data-sec="${idSeccion}"]`);
+      cambiarSeccion(idSeccion, boton);
+    }
+  </script>
+</body>
+</html>
